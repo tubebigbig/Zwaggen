@@ -1,5 +1,7 @@
 # Zwaggen
 
+[Architecture and design history (繁體中文)](ARCHITECTURE.md)
+
 Typed API spec builder + runtime tester. Combines Postman (request testing), Swagger (API docs), and Zod (runtime type validation) into one browser app.
 
 - **App:** [play.zwaggen.com](https://play.zwaggen.com) — hosted playground, no install.
@@ -49,7 +51,7 @@ pnpm -r test      # vitest across every workspace
 pnpm --filter @zwaggen/web e2e   # Playwright e2e
 ```
 
-**Project invariants:** See `docs/rules/` and `CLAUDE.md` at the repo root.
+**Project invariants:** See `docs/rules/` and `AGENTS.md` at the repo root.
 
 **Release & deploy flow:** `docs/plans/done/2026-04-19-release-deploy-flow.md` documents the `release.yml` workflow. The `docs/` site is deployed via a separate `deploy-docs.yml` workflow that FF-pushes `main` → `docs`; Cloudflare Pages watches the `docs` branch.
 
