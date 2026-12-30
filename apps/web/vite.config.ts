@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath } from 'node:url';
 
@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url';
 const coreSrc = fileURLToPath(new URL('../../packages/core/src/index.ts', import.meta.url));
 
 export default defineConfig({
+  // esbuild 0.28 requires Safari 14.1 for destructuring. Keep Vite 6's other targets.
+  build: { target: ['es2020', 'edge88', 'firefox78', 'chrome87', 'safari14.1'] },
   plugins: [react()],
   resolve: {
     alias: {

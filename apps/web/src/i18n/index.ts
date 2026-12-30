@@ -20,7 +20,7 @@ void i18n
     },
     lng: readStoredLang() ?? 'en',
     fallbackLng: 'en',
-    initImmediate: false,
+    initAsync: false,
     interpolation: {
       escapeValue: false, // React already escapes
     },

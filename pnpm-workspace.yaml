@@ -1,3 +1,15 @@
 packages:
   - "apps/*"
   - "packages/*"
+
+overrides:
+  'vite@<6.4.6': 6.4.6
+  'esbuild@<0.28.1': 0.28.1
+  'dompurify@<3.5.0': 3.5.2
+  'minimatch@>=7 <11.0.8': ^11.0.8
+  'glob@>=9 <13.0.7': ^13.0.7
+  'katex@<0.18.2': ^0.18.2
+  'semver@>=7 <7.8.6': ^7.8.6
+  'terser@>=5 <5.51.3': ^5.51.3
+  'app-builder-lib>tar': ^8.2.1
+  '@electron/rebuild>node-gyp': ^13.2.0

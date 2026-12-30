@@ -5,6 +5,8 @@ const GITHUB_URL = 'https://github.com/tubebigbig/Zwaggen';
 const PLAYGROUND_URL = 'https://play.zwaggen.com';
 
 export default withMermaid(defineConfig({
+  // esbuild 0.28 requires Safari 14.1 for destructuring.
+  vite: { build: { target: ['es2020', 'edge88', 'firefox78', 'chrome87', 'safari14.1'] } },
   title: 'Zwaggen',
   description: 'Typed API spec builder + runtime tester',
   cleanUrls: true,

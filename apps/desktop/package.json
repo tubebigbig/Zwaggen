@@ -21,13 +21,14 @@
     "@playwright/test": "^1.45.0",
     "@types/node": "^20.14.10",
     "cross-env": "^7.0.3",
-    "electron": "^41.0.0",
-    "electron-builder": "^25.1.8",
+    "electron": "^42.11.18",
+    "electron-builder": "^26.18.0",
+    "electron-builder-squirrel-windows": "26.18.0",
     "png-to-ico": "^3.0.1",
-    "sharp": "^0.34.5",
+    "sharp": "^0.35.6",
     "tsup": "^8.2.2",
     "typescript": "^5.5.3",
-    "vitest": "^2.0.3",
+    "vitest": "^4.1.12",
     "yaml": "^2.5.0"
   }
 }
