@@ -71,3 +71,32 @@ test('extends round-trips through OpenAPI', () => {
   expect(user.extends).toEqual(['Base']);
   expect(user.fields.map((f) => f.name)).toEqual(['name']);
 });
+
+test.each([false, true])('redacts secret values throughout the ZIP (splitByFolder=%s)', async (splitByFolder) => {
+  const spec = emptySpec('Share');
+  const secret = 'synthetic-token-123';
+  spec.environments.other = { variables: [] };
+  for (const env of Object.values(spec.environments)) {
+    env.variables.push(
+      { name: 'TOKEN', value: secret, secret: true },
+      { name: 'REGION', value: 'local', secret: false },
+    );
+  }
+  const original = JSON.stringify(spec);
+  const zip = await JSZip.loadAsync(await buildExportBundle(spec, {
+    openapi: { format: 'json', splitByFolder },
+    jsonschema: { splitByFolder },
+    markdown: true,
+  }));
+  for (const file of Object.values(zip.files)) {
+    if (!file.dir) expect(await file.async('string')).not.toContain(secret);
+  }
+  const saved = JSON.parse(await zip.file('spec.zwag')!.async('string'));
+  for (const key of Object.keys(spec.environments)) {
+    expect(saved.environments[key].variables).toEqual([
+      { name: 'TOKEN', value: '', secret: true },
+      { name: 'REGION', value: 'local', secret: false },
+    ]);
+  }
+  expect(JSON.stringify(spec)).toBe(original);
+});

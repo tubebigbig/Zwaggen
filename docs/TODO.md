@@ -8,7 +8,7 @@ See [architecture](../ARCHITECTURE.md) and [priorities](roadmap/README.md) for d
 
 ## Fix
 
-- [ ] Protect marked secret values in ZIP exports. Verify the extracted files and preserve the original in-memory values. See [reproduction](architecture/history.md).
+- [x] Protect marked secret values in ZIP exports. Verify the extracted files and preserve the original in-memory values. See [reproduction](architecture/history.md).
 
 - [x] Lang toggle button clipped when showing `中文` — swap `btn-icon` (fixed `w-7`) for inline utility classes that auto-fit width. See `docs/plans/done/2026-04-19-lang-toggle-button.md`.
 - [x] Responsive layout (RWD) — see `docs/plans/done/2026-04-20-responsive-layout.md`.
