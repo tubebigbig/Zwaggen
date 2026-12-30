@@ -6,7 +6,7 @@
 |---|---|---|
 | 文件與遷移 | 舊版內容能否在目前版本修改後再讀取？未來版本是否拒讀？ | [往返測試](../../packages/core/tests/schema/contract-roundtrip.test.ts)涵蓋 v1–v7 合成資料的查詢欄位、回應引用及 v3 起的繼承。[遷移測試](../../packages/core/tests/schema/migrations.test.ts)另查版本鏈。尚缺各版真實發布檔和跨平台開檔測試。 |
 | 儲存與復原 | 取消、寫檔失敗、瀏覽器只能下載時，草稿是否留下？ | [Web 儲存測試](../../apps/web/tests/ui/AppHeader.save.test.tsx)。確認檔案成功寫入與發起下載是兩種不同結果。 |
-| 分享 | Secret 標記與一般值能保留，而機密實值不會外流嗎？ | [清除函式測試](../../packages/core/tests/schema/secrets.test.ts)只測函式。ZIP 仍有[已重現的缺口](history.md)。不得拿真實憑證做測試。 |
+| 分享 | Secret 標記與一般值能保留，而機密實值不會外流嗎？ | [清除函式測試](../../packages/core/tests/schema/secrets.test.ts)只測函式。[ZIP 測試](../../apps/web/tests/exporters/bundle.test.ts)會解壓並檢查機密值。不得拿真實憑證做測試。 |
 | 生成與驗證 | 修正限制後哪些舊資料會開始被拒絕？ | [生成重現性](../../packages/cli/tests/generate/determinism.test.ts)與[實際編譯執行](../../packages/cli/tests/generate/integration.test.ts)只覆蓋部分情境。跨入口判定仍待驗收。 |
 | 自動化 | 既有腳本能否繼續依退出碼判斷？ | [diff 測試](../../packages/cli/tests/diff.test.ts)。新增 body 驗證是否改變 run 預設尚未決定。 |
 

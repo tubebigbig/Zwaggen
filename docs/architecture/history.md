@@ -31,6 +31,6 @@
 
 ## 優先處理的落差
 
-1. **分享可能包含機密值。** 38a5b65 上以 emptySpec() 加入一個 secret 為 true 的虛構環境變數。一般儲存路徑 toJSON(stripSecrets(spec)) 不含測試值。buildExportBundle(spec, {}) 解壓後的 spec.zwag 含測試值。建議先補一個讀回整份 ZIP 的回歸測試，驗證秘密被清空、名稱與一般變數保留、記憶體值不變。另查其他輸出。這是已重現的缺口，未在本次文件整理中修復。
+1. **分享可能包含機密值。** 38a5b65 上以 emptySpec() 加入一個 secret 為 true 的虛構環境變數。一般儲存路徑 toJSON(stripSecrets(spec)) 不含測試值。buildExportBundle(spec, {}) 解壓後的 spec.zwag 含測試值。建議先補一個讀回整份 ZIP 的回歸測試，驗證秘密被清空、名稱與一般變數保留、記憶體值不變。另查其他輸出。後續修正已在建立 ZIP 前呼叫 stripSecrets，舊 ZIP 不會自動更新。
 2. **有效型別和生成結果可能不同。** Web 會檢查 minLength，具名 Zod 字串未輸出此限制。inline integer 在 Client 產生 z.number()。現行 CLI run 檢查請求錯誤與 assertions，不能用 PASS 證明 body 合規。優先用[共同資料](../specs/active/validation-cases.json)對照實際生成碼，再選引擎。
 3. **文件相容不保證執行相容。** 修復 minLength 後，舊文件無須改版，重新生成的 Client 卻可能開始拒絕短字串。待決策的是這類修正要如何告知與發布，以及遇到無法忠實轉換的規則時，各輸出要拒絕還是允許明示的部分輸出。

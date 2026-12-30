@@ -1,6 +1,6 @@
 import JSZip from 'jszip';
 import YAML from 'yaml';
-import { resolveSlice, toJSON, type Spec } from '@zwaggen/core';
+import { resolveSlice, stripSecrets, toJSON, type Spec } from '@zwaggen/core';
 import { toOpenApi } from './openapi';
 import { toJsonSchemaBundle } from './jsonschema';
 import { endpointToMarkdown, endpointMarkdownFilename } from './markdown';
@@ -11,7 +11,8 @@ export interface BundleOptions {
   markdown?: boolean;
 }
 
-export async function buildExportBundle(spec: Spec, opts: BundleOptions): Promise<Blob> {
+export async function buildExportBundle(source: Spec, opts: BundleOptions): Promise<Blob> {
+  const spec = stripSecrets(source);
   const zip = new JSZip();
   zip.file('spec.zwag', toJSON(spec));
 
