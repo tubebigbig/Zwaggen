@@ -13,7 +13,7 @@ Typed API spec builder + runtime tester. Combines Postman (request testing), Swa
 
 For contributors working on the Zwaggen codebase itself. Regular users should use the npm packages above.
 
-**Prerequisites:** Node ≥ 20, pnpm ≥ 10, git, a Chromium browser.
+**Prerequisites:** Node 24 LTS, pnpm 10.15.1, git, a Chromium browser.
 
 ```bash
 git clone https://github.com/tubebigbig/Zwaggen.git
