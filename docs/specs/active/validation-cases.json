@@ -1,0 +1,8 @@
+[
+  {"id":"length","type":{"kind":"string","minLength":5},"accept":["abcde"],"reject":["abc"]},
+  {"id":"integer","type":{"kind":"integer"},"accept":[0,-1],"reject":[1.5,"1"]},
+  {"id":"zero","type":{"kind":"number","max":0},"accept":[0],"reject":[1]},
+  {"id":"array","type":{"kind":"array","minItems":1,"element":{"kind":"integer"}},"accept":[[1]],"reject":[[],[1.5]]},
+  {"id":"strict","type":{"kind":"object","strict":true,"fields":[{"name":"id","required":true,"type":{"kind":"integer"}}]},"accept":[{"id":1}],"reject":[{},{"id":1,"extra":true}]},
+  {"id":"union","type":{"kind":"union","variants":[{"kind":"literal","value":"ok"},{"kind":"null"}]},"accept":["ok",null],"reject":["other",0]}
+]
